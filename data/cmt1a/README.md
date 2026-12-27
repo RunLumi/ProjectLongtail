@@ -11,6 +11,19 @@ Sources accessed on 2026-12-12:
 - Pareyson et al. (2011): <https://pubmed.ncbi.nlm.nih.gov/21393063/>,
   DOI `10.1016/S1474-4422(11)70025-4`.
 
+Entity identifiers, looked up on 2026-12-27:
+
+| Entity | OMIM | Open Targets 26.12 |
+| --- | --- | --- |
+| Charcot-Marie-Tooth disease type 1A | 118220 | `MONDO_0007309` |
+| *PMP22* | 601097 | `ENSG00000109099` |
+| Ascorbic acid | none | `CHEMBL196` |
+
+OMIM numbers were read from NCBI E-utilities (OMIM and Gene records); the disease
+number also matches the Mondo and Open Targets cross-references. The OMIM website
+itself was not consulted. An identifier says which entity is meant. It is not
+evidence that the compound acts on the gene or helps the disease.
+
 `evidence.json` is valid input to the Offlabel rank CLI. `trials.csv` is a compact
 result table for inspection, not raw participant data. No abstracts or full
 texts are reproduced. Annotations were extracted with AI assistance and remain

@@ -12,7 +12,12 @@ const common = {
   citations: [{ id: 'primary', title: 'Primary record', url: 'https://example.org/paper', accessed: '2026-12-12' }],
   limitations: ['This example is a software test and not research evidence.'],
 };
-const dossier = { ...common, description: 'Research evidence, not medical advice: a complete description of the record.', condition: 'Research methods', evidenceLevel: 'Software methodology only' };
+const entities = [
+  { type: 'disease', name: 'Example disease', omim: '100000', openTargets: 'MONDO_0000001' },
+  { type: 'gene', name: 'DEMO', omim: '600000', openTargets: 'ENSG00000000001' },
+  { type: 'drug', name: 'example compound', openTargets: 'CHEMBL1' },
+];
+const dossier = { ...common, description: 'Research evidence, not medical advice: a complete description of the record.', condition: 'Research methods', evidenceLevel: 'Software methodology only', entities };
 const dataset = { name: 'Example data', description: 'A small source dataset.', url: '/data/example.json', format: 'JSON' };
 
 test('all publication types accept a complete, honest record', () => {
@@ -31,6 +36,31 @@ test('a dossier description must say it is not medical advice, even in a draft',
     assert.match(result.error.issues[0].message, /not medical advice/);
   }
   assert.ok(toolSchema.safeParse({ ...common, version: '0.1.0', languages: ['en'], offline: true }).success);
+});
+
+test('a dossier names its disease, gene and drug with OMIM and Open Targets IDs, even in a draft', () => {
+  const [disease, gene, drug] = entities;
+  const accepts = (value, extra = {}) => dossierSchema.safeParse({ ...dossier, ...extra, entities: value }).success;
+  assert.ok(accepts(entities));
+  // One disease may need two records when the sources do not share the same scope.
+  assert.ok(accepts([{ ...disease, openTargets: undefined }, { ...disease, name: 'Broader disease', omim: undefined }, gene, drug]));
+  for (const missing of [undefined, [], [gene, drug], [disease, drug], [disease, gene]]) {
+    assert.equal(accepts(missing), false);
+    assert.equal(accepts(missing, { draft: true }), false);
+  }
+  assert.equal(accepts([{ ...disease, omim: undefined }, gene, drug]), false);
+  assert.equal(accepts([{ ...disease, openTargets: undefined }, gene, drug]), false);
+  for (const wrong of [
+    [{ ...disease, omim: undefined, openTargets: undefined }, ...entities],
+    [{ ...disease, omim: 'OMIM:100000' }, gene, drug],
+    [{ ...disease, openTargets: 'ENSG00000000001' }, gene, drug],
+    [disease, { ...gene, omim: undefined }, drug],
+    [disease, { ...gene, openTargets: 'MONDO_0000001' }, drug],
+    [disease, gene, { ...drug, openTargets: 'DB00001' }],
+    [disease, gene, { ...drug, omim: '100000' }],
+  ]) assert.equal(accepts(wrong), false, JSON.stringify(wrong));
+  // A methodology page describes no single disease, gene or drug.
+  assert.ok(accepts(undefined, { status: 'methodology' }));
 });
 
 test('impossible dates and reversed publication chronology fail', () => {

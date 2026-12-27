@@ -14,7 +14,10 @@ never report one unless you have observed it.
   checks page quality. Never weaken them to pass. The content rules below need a review.
 - Dossiers name the disease, gene and drug with their OMIM, PubMed and Open Targets IDs
   as text, and say in the description that they are research evidence, not medical advice.
-  The build rejects a dossier description without the words "not medical advice".
+  The build rejects a dossier description without the words "not medical advice", and a
+  dossier (except a methodology page) whose `entities` lack those OMIM and Open Targets
+  IDs. It checks the form of an ID, not that it is the right one: look each one up, and
+  record where in the dataset's README.
 - Tool pages state offline and backup limits next to the benefit. English and Vietnamese
   pages say the same thing.
 - Security advisories are published, listed in the sitemap and sent to IndexNow only after

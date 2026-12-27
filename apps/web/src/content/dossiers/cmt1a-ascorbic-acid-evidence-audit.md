@@ -2,7 +2,7 @@
 title: "CMT1A: when a promising mechanism meets negative trials"
 description: "Research evidence, not medical advice: a traceable audit of two ascorbic-acid trials in CMT1A, preserving negative evidence and the limits of an automated research queue."
 published: "2026-12-12"
-updated: "2026-12-26"
+updated: "2026-12-27"
 authors:
   - name: Project Longtail
     url: https://github.com/streamentry/ProjectLongtail
@@ -13,6 +13,10 @@ summary:
 status: research-draft
 tags: [CMT1A, PMP22, negative evidence, reproducibility]
 condition: Charcot-Marie-Tooth disease type 1A
+entities:
+  - { type: disease, name: CMT1A, omim: "118220", openTargets: MONDO_0007309 }
+  - { type: gene, name: PMP22, omim: "601097", openTargets: ENSG00000109099 }
+  - { type: drug, name: ascorbic acid, openTargets: CHEMBL196 }
 identifiers: ["PMP22", "PMID:19818690", "PMID:21393063"]
 evidenceLevel: "Selected randomized trials; extraction awaiting independent expert review"
 citations:
