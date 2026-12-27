@@ -20,6 +20,27 @@ was submitted to The Snow Foundation on 2026-12-12; its form acknowledged the
 submission. See the [outreach log](../../tracks/01-offlabel/review-packets/wolfram-dantrolene/OUTREACH_LOG.md).
 No substantive lab or foundation review or acceptance has been recorded.
 
+## Entity identifiers
+
+Looked up on 2026-12-27:
+
+| Entity | OMIM | Open Targets 26.12 |
+| --- | --- | --- |
+| Wolfram syndrome 1 (*WFS1*-related) | 222300 | no record |
+| Wolfram syndrome, all types | not used | `MONDO_0018105` |
+| *WFS1* | 606201 | `ENSG00000109501` |
+| Dantrolene | none | `CHEMBL1201288` |
+
+Open Targets has no entry for Wolfram syndrome 1: a query for its Mondo ID,
+`MONDO_0009101`, returned nothing. `MONDO_0018105` is the broader disease and also
+covers type 2, so associations listed there are not specific to *WFS1*.
+`CHEMBL1201288` is the parent compound; the sodium salt, the form named in the 2021
+trial's title, is `CHEMBL928`.
+
+OMIM numbers were read from NCBI E-utilities (OMIM and Gene records), and 222300 also
+matches the Mondo cross-reference. The OMIM website itself was not consulted. An
+identifier says which entity is meant. It is not evidence of a treatment effect.
+
 ## Reproduce the evidence queue
 
 From the repository root:

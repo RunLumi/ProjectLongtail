@@ -39,7 +39,20 @@ const validationMessage = 'Dates must be ordered, citation IDs unique, and verif
 // docs/SEO-GEO.md: search results and shared links show a dossier's description on its
 // own, so the boundary must be in that text and not only in the page body.
 const dossierDescription = common.description.regex(/\bnot medical advice\b/i, 'A dossier description must say it is not medical advice');
-export const dossierSchema = z.object({ ...common, description: dossierDescription, condition: z.string().min(2), identifiers: z.array(z.string()).default([]), evidenceLevel: z.string().min(10) }).strict().refine(checks, validationMessage);
+// AGENTS.md, Track 01: a dossier names its disease, gene and drug with their OMIM and
+// Open Targets IDs. A disease may need two entries, because Open Targets does not hold
+// every OMIM subtype. This checks the shape of an ID; a person must look it up.
+const omim = z.string().regex(/^\d{6}$/, 'Use the six-digit OMIM number');
+const entity = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('disease'), name: z.string().min(2), omim: omim.optional(), openTargets: z.string().regex(/^(MONDO|EFO|Orphanet|HP|OTAR)_\d+$/).optional() }).strict().refine((value) => value.omim || value.openTargets, 'A disease needs an OMIM or Open Targets ID'),
+  z.object({ type: z.literal('gene'), name: z.string().min(2), omim, openTargets: z.string().regex(/^ENSG\d{11}$/) }).strict(),
+  z.object({ type: z.literal('drug'), name: z.string().min(2), openTargets: z.string().regex(/^CHEMBL\d+$/) }).strict(),
+]);
+const entitiesMessage = 'A dossier needs a disease with an OMIM ID, a disease with an Open Targets ID, a gene and a drug in entities';
+const identified = (data: { status: string; entities: z.infer<typeof entity>[] }) => data.status === 'methodology' || (
+  data.entities.some((item) => item.type === 'disease' && item.omim) && data.entities.some((item) => item.type === 'disease' && item.openTargets)
+  && data.entities.some((item) => item.type === 'gene') && data.entities.some((item) => item.type === 'drug'));
+export const dossierSchema = z.object({ ...common, description: dossierDescription, condition: z.string().min(2), entities: z.array(entity).default([]), identifiers: z.array(z.string()).default([]), evidenceLevel: z.string().min(10) }).strict().refine(checks, validationMessage).refine(identified, entitiesMessage);
 export const toolSchema = z.object({ ...common, appUrl: link.default('/field/'), version: z.string().min(1), languages: z.array(z.string()).min(1), offline: z.boolean() }).strict().refine(checks, validationMessage);
 // AGENTS.md, Track 03: nothing about another project's code enters public Git before
 // its maintainers have patched and authorized disclosure. `subject` has no default, so

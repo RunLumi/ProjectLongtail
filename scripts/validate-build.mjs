@@ -118,6 +118,12 @@ for (const entry of catalog.entries) {
   assert.ok(fileSet.has(file));
   assert.ok(concise.includes(entry.url), `Missing llms index entry ${entry.id}`);
   assert.ok(full.includes(entry.url) && full.includes(entry.title), `Missing llms full entry ${entry.id}`);
+  if (entry.entities?.length) {
+    const text = load(await readFile(file, 'utf8'))('main').text();
+    for (const { name, omim, openTargets } of entry.entities) {
+      for (const id of [omim && `OMIM:${omim}`, openTargets].filter(Boolean)) assert.ok(text.includes(id), `${entry.id}: ${name} ${id} is not visible on the page`);
+    }
+  }
   assert.equal(entry.summary.length, 3);
   assert.ok(entry.limitations.length > 0 && entry.citations.length > 0);
   for (const dataset of entry.datasets) {

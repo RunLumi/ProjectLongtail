@@ -18,7 +18,7 @@ export function catalogItem(entry: Entry) {
     ...(entry.collection === 'tools' && entry.id === 'pocketfield-notes' && {
       guides: { en: absolute(fieldGuides.en), vi: absolute(fieldGuides.vi) },
     }),
-    ...(entry.collection === 'dossiers' && { condition: entry.data.condition, identifiers: entry.data.identifiers, evidenceLevel: entry.data.evidenceLevel }),
+    ...(entry.collection === 'dossiers' && { condition: entry.data.condition, entities: entry.data.entities, identifiers: entry.data.identifiers, evidenceLevel: entry.data.evidenceLevel }),
     ...(entry.collection === 'advisories' && { affected: entry.data.affected, severity: entry.data.severity, ...(entry.data.cve && { cve: entry.data.cve }), ...(entry.data.patchUrl && { patchUrl: entry.data.patchUrl }) }),
   };
 }

@@ -2,7 +2,7 @@
 title: "Dantrolene in Wolfram syndrome: a replication and futility question"
 description: "Research evidence, not medical advice: an FDA-traceable audit of an existing Wolfram repurposing hypothesis, preserving null human results, reporting gaps, and a falsifiable next question."
 published: "2026-12-12"
-updated: "2026-12-26"
+updated: "2026-12-27"
 authors:
   - name: Project Longtail
     url: https://github.com/streamentry/ProjectLongtail
@@ -13,6 +13,11 @@ summary:
 status: research-draft
 tags: [Wolfram syndrome, WFS1, dantrolene, negative evidence, replication]
 condition: WFS1-related Wolfram syndrome
+entities:
+  - { type: disease, name: Wolfram syndrome 1, omim: "222300" }
+  - { type: disease, name: "Wolfram syndrome, all types", openTargets: MONDO_0018105 }
+  - { type: gene, name: WFS1, omim: "606201", openTargets: ENSG00000109501 }
+  - { type: drug, name: dantrolene, openTargets: CHEMBL1201288 }
 identifiers: ["WFS1", "NDA:017443", "PMID:25422446", "PMID:34185708", "NCT02829268"]
 evidenceLevel: "Mechanistic experiments and one uncontrolled safety study; no established causal efficacy"
 citations:
