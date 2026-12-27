@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-27",
+  "time_local": "approximately 10:18 (run start)",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "protocol_commit": "3cad27088ced6170ed3b68f64d3647b2f7d50357",
+  "site_commit": "7dfaadde1ddd77cc545b80968fc4e051362606e2",
+  "site_deployment": "https://github.com/streamentry/ProjectLongtail/actions/runs/52046646852",
+  "service": "ChatGPT web search",
+  "mode": "system1_search_query",
+  "response_length": "medium",
+  "geography": null,
+  "metric": "retrieval_only",
+  "notes": "One separate request per registered exact query, without domain, date, localization or extra terms. First three distinct URLs in returned order after deduplication by host and path. F2 contained multiple Google Play details URLs; following the baseline deduplication rule, retain the first and next distinct host/path results. Null position means absent from these three. No organic positions or independent generated answer citations were measured. The Vietnamese guide is now published, but neither it nor the original direct-app targets appeared. Compared with 2026-12-18, project retrieval remains 0/6.",
+  "observations": [
+    {
+      "id": "W1",
+      "returned_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8410026/",
+        "https://clinicaltrials.gov/study/NCT02829268?cond=OPTIC+ATROPHY+WITH+OR+WITHOUT+DEAFNESS%2C+OPHTHALMOPLEGIA%2C+MYOPATHY%2C+ATAXIA%2C+AND+NEUROPATHY&rank=8",
+        "https://pubmed.ncbi.nlm.nih.gov/34185708/"
+      ],
+      "target_position": null,
+      "other_project_urls": []
+    },
+    {
+      "id": "W2",
+      "returned_urls": [
+        "https://journals.sagepub.com/doi/pdf/10.1177/19322968251362848#page=4",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10226358/",
+        "https://dom-pubs.onlinelibrary.wiley.com/doi/10.1111/dom.14785?af=R"
+      ],
+      "target_position": null,
+      "other_project_urls": []
+    },
+    {
+      "id": "C1",
+      "returned_urls": [
+        "https://www.cochrane.org/evidence/CD011952_vitamin-c-charcot-marie-tooth-cmt-disease-hereditary-motor-and-sensory-neuropathy",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6823270/",
+        "https://pubmed.ncbi.nlm.nih.gov/26662471/"
+      ],
+      "target_position": null,
+      "other_project_urls": []
+    },
+    {
+      "id": "F1",
+      "returned_urls": [
+        "https://fieldapp.org/",
+        "https://www.wares.gg/apps/field-survey",
+        "https://play.google.com/store/apps/details?id=com.properpad.app"
+      ],
+      "target_position": null,
+      "other_project_urls": []
+    },
+    {
+      "id": "F2",
+      "returned_urls": [
+        "https://play.google.com/store/apps/details?id=vn.gfd.fieldcapture",
+        "https://gogis.io/vi/",
+        "https://gfd.com.vn/en/privacy-policy-vn-geopdf/"
+      ],
+      "target_position": null,
+      "other_project_urls": [],
+      "english_guide_position": null,
+      "vietnamese_guide_position": null,
+      "vietnamese_guide_status": "published"
+    },
+    {
+      "id": "F3",
+      "returned_urls": [
+        "https://packviet.vn/ben-vung-va-tuan-thu/ho-so-tuan-thu",
+        "https://docs.cluvixsolutions.com/docs/inventory/so-vat-tu-kiem-soat",
+        "https://ketoanthienung.net/so-theo-doi-tscd-va-cong-cu-dung-cu-tai-noi-su-dung-theo-tt99.htm"
+      ],
+      "target_position": null,
+      "other_project_urls": [],
+      "english_guide_position": null,
+      "vietnamese_guide_position": null,
+      "vietnamese_guide_status": "published"
+    }
+  ]
+}
