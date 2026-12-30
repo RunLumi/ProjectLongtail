@@ -29,7 +29,7 @@ const common = {
   license: z.literal('CC-BY-4.0').default('CC-BY-4.0'),
   datasets: z.array(z.object({ name: z.string().min(3), description: z.string().min(10), url: link, format: z.enum(['JSON', 'CSV', 'JSONL']), license: z.literal('CC-BY-4.0').default('CC-BY-4.0'), sha256: z.string().regex(/^[a-f0-9]{64}$/).optional() }).strict()).default([]),
   limitations: z.array(z.string().min(15)).min(1),
-  repository: httpUrl.default('https://github.com/streamentry/ProjectLongtail'),
+  repository: httpUrl.default('https://github.com/RunLumi/ProjectLongtail'),
   draft: z.boolean().default(false),
   review: z.object({ reviewer: z.string().min(2), reviewedAt: date, artifactUrl: httpUrl, scope: z.string().min(15) }).strict().optional(),
   reproduction: z.object({ command: z.string().min(3), expected: z.string().min(10) }).strict().optional(),

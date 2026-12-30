@@ -10,7 +10,7 @@ for this small pilot, not research-derived population estimates.
 
 ## Run the pilot
 
-**App / Ứng dụng:** <https://streamentry.github.io/ProjectLongtail/field/>
+**App / Ứng dụng:** <https://runlumi.github.io/ProjectLongtail/field/>
 
 Hosting is available. Preflight each actual device before recruiting or observing
 participants; the [release checks](../../../docs/HOSTED_RELEASE.md) are developer

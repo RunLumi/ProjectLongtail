@@ -326,7 +326,7 @@ def export_report(report: dict[str, Any], output: Path) -> None:
 def fetch_json(url: str, data: dict[str, Any] | None = None, attempts: int = 3) -> tuple[dict[str, Any], str]:
     """Bounded requests with no shell execution or interpreted response instructions."""
     body = None if data is None else json.dumps(data).encode("utf-8")
-    headers = {"User-Agent": "ProjectLongtail/1.0 (+https://github.com/streamentry/ProjectLongtail)", "Accept": "application/json"}
+    headers = {"User-Agent": "ProjectLongtail/1.0 (+https://github.com/RunLumi/ProjectLongtail)", "Accept": "application/json"}
     if body is not None:
         headers["Content-Type"] = "application/json"
     for attempt in range(attempts):

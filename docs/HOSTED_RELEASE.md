@@ -2,6 +2,10 @@
 
 Observed **2026-12-13**. **Published; release checks recorded; mission still open.**
 
+> The repository moved to the RunLumi organization on 2026-12-27. The site is now
+> <https://runlumi.github.io/ProjectLongtail/>. The `streamentry.github.io` addresses
+> below are kept as observed and no longer open.
+
 ## Public entry points
 
 - [Research site](https://streamentry.github.io/ProjectLongtail/).
