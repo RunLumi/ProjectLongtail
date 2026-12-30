@@ -15,6 +15,8 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/ja
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url, 'http://localhost').pathname;
   if (!pathname.startsWith(base)) { response.writeHead(404).end(); return; }
+  // Cloudflare redirects index.html to its folder.
+  if (pathname === `${base}index.html`) { response.writeHead(307, { Location: base }).end(); return; }
   const relative = pathname.slice(base.length) || 'index.html';
   const file = path.resolve(root, relative);
   const within = path.relative(root, file);
@@ -48,6 +50,9 @@ try {
   await page.goto(url);
   await page.getByText('Offline ready', { exact: true }).waitFor();
   await expectUI(page.getByRole('heading', { level: 1 })).toHaveText('Fieldbook');
+  await page.goto(`${url}index.html`);
+  await expectUI(page.getByRole('heading', { level: 1 })).toHaveText('Fieldbook');
+  await page.goto(url);
   await expectUI(page.locator('#entry-details')).not.toBeVisible();
   await expectUI(page.locator('#export-json')).not.toBeVisible();
   await accessibility(page, 'English empty state');

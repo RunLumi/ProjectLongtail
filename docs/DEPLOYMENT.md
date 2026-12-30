@@ -1,11 +1,14 @@
 # Deployment and rollback
 
-## Current host: GitHub Pages
+## Current hosts
+
+A Cloudflare Worker serves the official address and GitHub Pages keeps a mirror
+that links to it. See [Hosting](HOSTING.md).
 
 The repository owner enabled publishing in
 [PR #10](https://github.com/RunLumi/ProjectLongtail/pull/10).
-The site is <https://runlumi.github.io/ProjectLongtail/> and the app is
-<https://runlumi.github.io/ProjectLongtail/field/>. See the
+The site is <https://runlumi.app/projectlongtail/> and the app is
+<https://runlumi.app/projectlongtail/field/>. See the
 [hosted release record](HOSTED_RELEASE.md) for the deployed revision, live
 observations, and remaining device-specific acceptance limits.
 
@@ -21,14 +24,11 @@ retry retains the initial result and does not diagnose its cause. Accessibility,
 best-practices, and SEO failures cannot be retried into a passing release.
 Thresholds remain performance at least 95, with the other categories at 100.
 
-Cloudflare and custom-domain setup are future options, described below. This
-runbook does not claim that either has been configured or deployed.
-
 ## Build contract
 
 Use Node 24.24.0 and `npm ci`. `SITE_URL` is an HTTP(S) origin without a path,
 query, or fragment. `BASE_PATH` is `/` for a root deployment or a prefix such as
-`/ProjectLongtail`. Configure these values in the hosting build environment.
+`/projectlongtail`. Configure these values in the hosting build environment.
 
 ```sh
 npm ci
@@ -40,42 +40,14 @@ Replace the example host before deploying. Output is `apps/web/dist`; use the
 repository root as the build working directory, because preparation also reads
 `tracks/` and `data/`. The build never calls a scientific API or a model.
 
-## Cloudflare Workers static assets
-
-As checked on 2026-12-12, Cloudflare's Astro Pages guide directs new projects to
-Workers. `wrangler.toml` serves the static output without a server-side Astro
-adapter, database, or custom Worker program.
-
-After configuring the actual origin and building, use an authorized account:
-
-```sh
-npx wrangler@4.173.1 login
-npx wrangler@4.173.1 deploy
-```
-
-For CI, supply `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` through the
-host's secret store. Never commit them. Use documented deployment permissions
-for the chosen account. This repository assumes no account ID or domain ownership.
-
-If the first deployment assigns a new `workers.dev` host, rebuild with it as
-`SITE_URL` and redeploy before announcing the URL. A preview with the wrong
-canonical origin is not a finished production deployment.
-
-## Existing Cloudflare Pages project
-
-Use repository root, build command `npm run build`, output `apps/web/dist`,
-Node 24.24.0, `SITE_URL` set to the actual public origin, and `BASE_PATH=/`.
-Enable Git integration on the intended production branch after the quality
-gates pass. This static project does not require Cloudflare Functions.
-
 ## Other static hosts and subpaths
 
 The output works on hosts with HTML directory indexes and actual 404 responses.
 For a GitHub Pages project:
 
 ```sh
-SITE_URL=https://runlumi.github.io BASE_PATH=/ProjectLongtail npm run build
-SITE_URL=https://runlumi.github.io BASE_PATH=/ProjectLongtail npm run validate
+SITE_URL=https://runlumi.app BASE_PATH=/projectlongtail npm run build
+SITE_URL=https://runlumi.app BASE_PATH=/projectlongtail npm run validate
 ```
 
 The existing Pages workflow publishes the verified artifact for this repository.
@@ -83,7 +55,7 @@ For a different repository or account, Pages must be enabled separately by an
 account with settings access. Build variables alone do not enable hosting.
 
 `robots.txt` applies at an origin's root. A generated
-`/ProjectLongtail/robots.txt` is informational on a subpath host; crawlers do not
+`/projectlongtail/robots.txt` is informational on a subpath host; crawlers do not
 treat it as the root policy. Canonicals and sitemap links remain valid under the
 prefix. Prefer a dedicated origin for production crawler control.
 

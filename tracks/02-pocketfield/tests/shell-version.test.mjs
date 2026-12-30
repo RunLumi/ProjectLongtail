@@ -14,7 +14,8 @@ test('the cached shell has not changed without a cache version bump', async () =
   const worker = await readFile(new URL('service-worker.js', app), 'utf8');
   const list = worker.match(/const SHELL = \[(.*?)\];/s);
   assert.ok(list, 'SHELL list not found in service-worker.js');
-  const files = [...list[1].matchAll(/'\.\/([^']+)'/g)].map(match => match[1]);
+  // './' is the page itself, which the host serves from index.html.
+  const files = [...list[1].matchAll(/'\.\/([^']*)'/g)].map(match => match[1] || 'index.html');
   assert.ok(files.length >= 8, 'SHELL list looks truncated');
   const digest = createHash('sha256');
   for (const file of files.sort()) digest.update(file).update(await readFile(new URL(file, app)));

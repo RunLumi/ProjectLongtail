@@ -18,3 +18,8 @@ reports/
 *.log
 !tracks/03-upstream/contributions/vite-network-interfaces/evidence/*.log
 .DS_Store
+
+# Generated hosting output
+.hosting/
+.wrangler/
+node_modules/

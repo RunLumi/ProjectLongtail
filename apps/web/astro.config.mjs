@@ -5,12 +5,12 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 
-const site = process.env.SITE_URL || 'https://runlumi.github.io';
+const site = process.env.SITE_URL || 'https://runlumi.app';
 const siteUrl = new URL(site);
 if (!/^https?:\/\/[^/?#]+\/?$/.test(site) || /[\\@\u0000-\u0020\u007f]/.test(site) || siteUrl.username || siteUrl.password || !['http:', 'https:'].includes(siteUrl.protocol) || siteUrl.pathname !== '/' || siteUrl.search || siteUrl.hash) {
   throw new Error('SITE_URL must be an HTTP(S) origin without a path; set the deployment path with BASE_PATH.');
 }
-const baseInput = process.env.BASE_PATH ?? '/ProjectLongtail';
+const baseInput = process.env.BASE_PATH ?? '/projectlongtail';
 if (!/^\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]*$/.test(baseInput)) {
   throw new Error('BASE_PATH must be / or a root-relative path of letters, digits, hyphens, and underscores without traversal.');
 }

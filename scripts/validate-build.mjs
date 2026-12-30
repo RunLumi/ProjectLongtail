@@ -7,8 +7,8 @@ import { createHash } from 'node:crypto';
 import { pageMetadataProblems } from './page-metadata.mjs';
 
 const root = fileURLToPath(new URL('../apps/web/dist/', import.meta.url));
-const origin = new URL(process.env.SITE_URL || 'https://runlumi.github.io').origin;
-const base = `/${(process.env.BASE_PATH ?? '/ProjectLongtail').replace(/^\/+|\/+$/g, '')}`.replace(/\/$/, '');
+const origin = new URL(process.env.SITE_URL || 'https://runlumi.app').origin;
+const base = `/${(process.env.BASE_PATH ?? '/projectlongtail').replace(/^\/+|\/+$/g, '')}`.replace(/\/$/, '');
 const home = `${origin}${base}/`;
 const guides = { en: `${home}tools/pocketfield-notes/`, vi: `${home}vi/so-tay-thuc-dia/` };
 const checked = [];

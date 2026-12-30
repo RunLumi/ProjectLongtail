@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
-const base = `/${(process.env.BASE_PATH ?? '/ProjectLongtail').replace(/^\/+|\/+$/g, '')}`.replace(/\/$/, '');
+const base = `/${(process.env.BASE_PATH ?? '/projectlongtail').replace(/^\/+|\/+$/g, '')}`.replace(/\/$/, '');
 
 export default defineConfig({
   testDir: './tests/web',
