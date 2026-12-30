@@ -5,7 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 
-const site = process.env.SITE_URL || 'https://streamentry.github.io';
+const site = process.env.SITE_URL || 'https://runlumi.github.io';
 const siteUrl = new URL(site);
 if (!/^https?:\/\/[^/?#]+\/?$/.test(site) || /[\\@\u0000-\u0020\u007f]/.test(site) || siteUrl.username || siteUrl.password || !['http:', 'https:'].includes(siteUrl.protocol) || siteUrl.pathname !== '/' || siteUrl.search || siteUrl.hash) {
   throw new Error('SITE_URL must be an HTTP(S) origin without a path; set the deployment path with BASE_PATH.');

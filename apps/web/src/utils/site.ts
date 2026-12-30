@@ -1,6 +1,6 @@
 export const siteName = 'Project Longtail';
 export const siteDescription = 'An independent, open lab building verifiable research, offline tools, and software security methods for overlooked problems.';
-export const repository = 'https://github.com/streamentry/ProjectLongtail';
+export const repository = 'https://github.com/RunLumi/ProjectLongtail';
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export function path(value = '/') { return `${base}/${value.replace(/^\//, '')}`; }
 export function absolute(value = '/') { return new URL(path(value), import.meta.env.SITE).href; }

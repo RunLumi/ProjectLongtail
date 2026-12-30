@@ -3,9 +3,9 @@
 ## Current host: GitHub Pages
 
 The repository owner enabled publishing in
-[PR #10](https://github.com/streamentry/ProjectLongtail/pull/10).
-The site is <https://streamentry.github.io/ProjectLongtail/> and the app is
-<https://streamentry.github.io/ProjectLongtail/field/>. See the
+[PR #10](https://github.com/RunLumi/ProjectLongtail/pull/10).
+The site is <https://runlumi.github.io/ProjectLongtail/> and the app is
+<https://runlumi.github.io/ProjectLongtail/field/>. See the
 [hosted release record](HOSTED_RELEASE.md) for the deployed revision, live
 observations, and remaining device-specific acceptance limits.
 
@@ -74,8 +74,8 @@ The output works on hosts with HTML directory indexes and actual 404 responses.
 For a GitHub Pages project:
 
 ```sh
-SITE_URL=https://streamentry.github.io BASE_PATH=/ProjectLongtail npm run build
-SITE_URL=https://streamentry.github.io BASE_PATH=/ProjectLongtail npm run validate
+SITE_URL=https://runlumi.github.io BASE_PATH=/ProjectLongtail npm run build
+SITE_URL=https://runlumi.github.io BASE_PATH=/ProjectLongtail npm run validate
 ```
 
 The existing Pages workflow publishes the verified artifact for this repository.

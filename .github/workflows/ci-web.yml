@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      SITE_URL: https://streamentry.github.io
+      SITE_URL: https://runlumi.github.io
       BASE_PATH: /ProjectLongtail
     steps:
       - uses: actions/checkout@v7.0.1

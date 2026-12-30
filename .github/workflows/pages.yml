@@ -14,16 +14,16 @@ concurrency:
 
 jobs:
   web-quality:
-    if: github.repository == 'streamentry/ProjectLongtail' && github.ref == 'refs/heads/main'
+    if: github.repository == 'RunLumi/ProjectLongtail' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/ci-web.yml
 
   research-pipelines:
-    if: github.repository == 'streamentry/ProjectLongtail' && github.ref == 'refs/heads/main'
+    if: github.repository == 'RunLumi/ProjectLongtail' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/ci-pipelines.yml
 
   prepare-pages:
     needs: [web-quality, research-pipelines]
-    if: github.repository == 'streamentry/ProjectLongtail' && github.ref == 'refs/heads/main'
+    if: github.repository == 'RunLumi/ProjectLongtail' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -40,7 +40,7 @@ jobs:
         # A slow or failed plan must not block publishing; the indexnow job then fails visibly.
         continue-on-error: true
         timeout-minutes: 2
-        run: node scripts/indexnow.mjs plan site "https://streamentry.github.io/ProjectLongtail/" "$RUNNER_TEMP/indexnow-plan.json"
+        run: node scripts/indexnow.mjs plan site "https://runlumi.github.io/ProjectLongtail/" "$RUNNER_TEMP/indexnow-plan.json"
       - name: Keep the IndexNow plan for after deployment
         continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

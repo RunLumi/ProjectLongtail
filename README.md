@@ -7,8 +7,8 @@ reproducible evidence workflows, a bilingual offline field notebook, and local
 software-security reproductions. The original project brief is preserved in
 [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
 
-**Open:** [Research site](https://streamentry.github.io/ProjectLongtail/) ·
-[PocketField](https://streamentry.github.io/ProjectLongtail/field/)
+**Open:** [Research site](https://runlumi.github.io/ProjectLongtail/) ·
+[PocketField](https://runlumi.github.io/ProjectLongtail/field/)
 
 ## What is here
 
@@ -102,8 +102,8 @@ and [Upstream](tracks/03-upstream/README.md) for scanner scope and disclosure ru
 ## Publish
 
 The repository owner enabled GitHub Pages in
-[PR #10](https://github.com/streamentry/ProjectLongtail/pull/10). The current site
-is <https://streamentry.github.io/ProjectLongtail/>. The Pages workflow calls the
+[PR #10](https://github.com/RunLumi/ProjectLongtail/pull/10). The current site
+is <https://runlumi.github.io/ProjectLongtail/>. The Pages workflow calls the
 web and research quality workflows for the same commit, then publishes their
 verified static artifact after both pass. PR checks do not deploy.
 
@@ -161,7 +161,7 @@ docs/                     Architecture, deployment, release status
 See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md),
 [AGENTS.md](AGENTS.md), [DESIGN.md](DESIGN.md),
 [the architecture decisions](docs/ARCHITECTURE.md), and the
-[bottleneck proposal form](https://github.com/streamentry/ProjectLongtail/issues/new?template=bottleneck-proposal.yml)
+[bottleneck proposal form](https://github.com/RunLumi/ProjectLongtail/issues/new?template=bottleneck-proposal.yml)
 (never post unpatched vulnerabilities in public issues). Original code is
 [MIT](LICENSE); original research and data annotations are
 [CC BY 4.0](LICENSE-CONTENT.md). Third-party data and font assets retain their licenses.
