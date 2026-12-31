@@ -11,8 +11,8 @@ const all = (text, pattern) => [...text.matchAll(pattern)].map((match) => match[
 
 const repository = /repository = '([^']+)'/.exec(await read('apps/web/src/utils/site.ts'))[1];
 const [owner, name] = new URL(repository).pathname.slice(1).split('/');
-const origin = `https://${owner.toLowerCase()}.github.io`;
-const home = `${origin}/${name}/`;
+const { official: home, mirror } = JSON.parse(await read('hosting.json'));
+const { origin, pathname } = new URL(home);
 
 test('workflow guards name the repository the site links to', async () => {
   const guards = [];
@@ -23,10 +23,14 @@ test('workflow guards name the repository the site links to', async () => {
   assert.deepEqual([...new Set(guards)], [`${owner}/${name}`]);
 });
 
-test('the build, its checks and the deployment use the same Pages address', async () => {
+test('the mirror address belongs to the repository', () => {
+  assert.equal(mirror, `https://${owner.toLowerCase()}.github.io/${name}/`);
+});
+
+test('the build, its checks and the deployment use the official address', async () => {
   const web = await read('.github/workflows/ci-web.yml');
   assert.ok(all(web, /SITE_URL: (\S+)/g).includes(origin), 'ci-web.yml SITE_URL');
-  assert.ok(all(web, /BASE_PATH: (\S+)/g).includes(`/${name}`), 'ci-web.yml BASE_PATH');
+  assert.ok(all(web, /BASE_PATH: (\S+)/g).includes(pathname.slice(0, -1)), 'ci-web.yml BASE_PATH');
   assert.deepEqual(all(await read('.github/workflows/pages.yml'), /indexnow\.mjs plan \S+ "([^"]+)"/g), [home]);
   for (const file of ['apps/web/astro.config.mjs', 'scripts/validate-build.mjs']) {
     assert.deepEqual(all(await read(file), /SITE_URL \|\| '([^']+)'/g), [origin], file);
@@ -40,7 +44,7 @@ test('pages that send people to the site use its current address', async () => {
     'README.md', 'apps/web/README.md', 'docs/DEPLOYMENT.md', 'docs/SEO-GEO.md',
     '.github/ISSUE_TEMPLATE/wolfram-review.yml', 'tracks/02-pocketfield/pilot/README.md',
   ]) {
-    const origins = all(await read(file), /(https:\/\/[a-z0-9-]+\.github\.io)/gi);
+    const origins = all(await read(file), /(https:\/\/(?:[a-z0-9-]+\.github\.io|runlumi\.app))/gi);
     assert.ok(origins.length, `${file}: expected a link to the site`);
     assert.deepEqual([...new Set(origins)], [origin], file);
   }

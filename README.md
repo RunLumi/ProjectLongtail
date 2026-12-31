@@ -7,8 +7,8 @@ reproducible evidence workflows, a bilingual offline field notebook, and local
 software-security reproductions. The original project brief is preserved in
 [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
 
-**Open:** [Research site](https://runlumi.github.io/ProjectLongtail/) ·
-[PocketField](https://runlumi.github.io/ProjectLongtail/field/)
+**Open:** [Research site](https://runlumi.app/projectlongtail/) ·
+[PocketField](https://runlumi.app/projectlongtail/field/)
 
 ## What is here
 
@@ -54,8 +54,8 @@ npm ci
 npm run dev
 ```
 
-Open **http://localhost:4321/ProjectLongtail/**. PocketField is at
-**http://localhost:4321/ProjectLongtail/field/**. Wait for its offline-ready
+Open **http://localhost:4321/projectlongtail/**. PocketField is at
+**http://localhost:4321/projectlongtail/field/**. Wait for its offline-ready
 message before disconnecting. A first visit still needs a connection; browser
 storage is not a backup.
 
@@ -103,7 +103,7 @@ and [Upstream](tracks/03-upstream/README.md) for scanner scope and disclosure ru
 
 The repository owner enabled GitHub Pages in
 [PR #10](https://github.com/RunLumi/ProjectLongtail/pull/10). The current site
-is <https://runlumi.github.io/ProjectLongtail/>. The Pages workflow calls the
+is <https://runlumi.app/projectlongtail/>. The Pages workflow calls the
 web and research quality workflows for the same commit, then publishes their
 verified static artifact after both pass. PR checks do not deploy.
 
@@ -114,13 +114,12 @@ SITE_URL=https://your-domain.example BASE_PATH=/ npm run build
 SITE_URL=https://your-domain.example BASE_PATH=/ npm run validate
 ```
 
-The default origin/path matches the active GitHub Pages release. For another
+The default origin/path matches the official site. For another
 host, set its actual domain before building. A local build does not publish it.
 
-Cloudflare Workers static assets are configured in `wrangler.toml`. Existing
-Cloudflare Pages projects can use the same `apps/web/dist` artifact. See the
-[deployment runbook](docs/DEPLOYMENT.md) for commands, verification, and rollback.
-Cloudflare and a custom domain remain future options; no credentials are included.
+A Cloudflare Worker serves the official site and GitHub Pages keeps a mirror that
+links to it. See [Hosting](docs/HOSTING.md) for both, and the
+[deployment runbook](docs/DEPLOYMENT.md) for verification and rollback.
 
 ## Research publishing contract
 

@@ -1,7 +1,7 @@
 /* Increment this version whenever a shell file changes. Scope is only this app directory. */
 const PREFIX = `pocketfield:${new URL(self.registration.scope).pathname}:`;
-const CACHE = `${PREFIX}v5`;
-const SHELL = ['./', './index.html', './styles.css', './app.js', './model.mjs', './strings.mjs', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
+const CACHE = `${PREFIX}v6`;
+const SHELL = ['./', './styles.css', './app.js', './model.mjs', './strings.mjs', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 const absolute = path => new URL(path, self.registration.scope).href;
 const SHELL_URLS = new Set(SHELL.map(absolute));
 
@@ -28,6 +28,8 @@ self.addEventListener('fetch', event => {
   // Cache only our known application shell, never arbitrary requests or field data.
   url.search = '';
   url.hash = '';
+  // The host redirects index.html to ./, and browsers reject a redirected response from a worker.
+  url.pathname = url.pathname.replace(/\/index\.html$/, '/');
   if (!SHELL_URLS.has(url.href)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);

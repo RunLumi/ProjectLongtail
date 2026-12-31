@@ -8,7 +8,7 @@ import { auditPageWithRetry } from './lighthouse-reports.mjs';
 
 const root = fileURLToPath(new URL('../apps/web/dist/', import.meta.url));
 const reportDir = fileURLToPath(new URL('../.lighthouseci/', import.meta.url));
-const base = `/${(process.env.BASE_PATH ?? '/ProjectLongtail').replace(/^\/+|\/+$/g, '')}`.replace(/\/$/, '');
+const base = `/${(process.env.BASE_PATH ?? '/projectlongtail').replace(/^\/+|\/+$/g, '')}`.replace(/\/$/, '');
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.txt': 'text/plain', '.xml': 'application/xml' };
 const server = createServer(async (request, response) => {
   try {

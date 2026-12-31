@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         **This is a public GitHub issue.** One reasoned correction or decision is enough.
-        Review the [dossier](https://runlumi.github.io/ProjectLongtail/dossiers/wolfram-dantrolene-replication-audit/),
+        Review the [dossier](https://runlumi.app/projectlongtail/dossiers/wolfram-dantrolene-replication-audit/),
         [research question](https://github.com/RunLumi/ProjectLongtail/blob/main/tracks/01-offlabel/review-packets/wolfram-dantrolene/REVIEW_PACKET.md)
         or [Figure 2B calculation](https://github.com/RunLumi/ProjectLongtail/blob/main/tracks/01-offlabel/review-packets/wolfram-dantrolene/FIGURE_2B.md).
         Use public sources only. For a private response, reply to the original invitation.
