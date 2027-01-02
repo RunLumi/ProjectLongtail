@@ -143,6 +143,7 @@ for (const entry of catalog.entries) {
 assert.ok(!/^import .* from /m.test(full), 'MDX module code leaked into llms-full');
 const sitemapIndex = await readFile(join(root, 'sitemap-index.xml'), 'utf8');
 assert.ok(sitemapIndex.includes(`${home}sitemap-0.xml`));
+assert.equal(await readFile(join(root, 'sitemap.xml'), 'utf8'), sitemapIndex, 'sitemap.xml must mirror the sitemap index');
 const sitemap = load(await readFile(join(root, 'sitemap-0.xml'), 'utf8'), { xmlMode: true });
 const sitemapUrls = new Set(sitemap('url > loc').toArray().map((node) => sitemap(node).text()));
 assert.deepEqual(pageMetadataProblems(pageMetadata, sitemapUrls), [], 'Page metadata breaks docs/SEO-GEO.md');
