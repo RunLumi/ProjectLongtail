@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { readdirSync, readFileSync } from 'node:fs';
+import { copyFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 
@@ -26,6 +27,14 @@ for (const collection of ['dossiers', 'tools', 'advisories']) {
   }
 }
 
+// /sitemap.xml is where crawlers and site owners look first, so serve the same index there.
+const sitemapAlias = {
+  name: 'longtail:sitemap-alias',
+  hooks: {
+    'astro:build:done': ({ dir }) => copyFile(new URL('sitemap-index.xml', dir), new URL('sitemap.xml', dir)),
+  },
+};
+
 export default defineConfig({
   site,
   base,
@@ -41,6 +50,7 @@ export default defineConfig({
         return item;
       },
     }),
+    sitemapAlias,
   ],
   markdown: { shikiConfig: { theme: 'github-dark', wrap: true } },
   vite: { build: { assetsInlineLimit: 0 } },
